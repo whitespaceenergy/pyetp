@@ -3,7 +3,6 @@ from uuid import UUID
 
 from etpproto.uri import DataObjectURI as _DataObjectURI
 from etpproto.uri import DataspaceUri as _DataspaceURI
-from pydantic import BaseConfig
 
 import resqml_objects.v201 as ro
 
@@ -96,10 +95,3 @@ class DataObjectURI(_DataObjectURI, _Mixin):
             domain = "eml20"  # fallback to eml20 for backwards compatibility.
 
         return cls.from_parts(dataspace, domain, objname, obj.uuid)
-
-
-BaseConfig.json_encoders = {
-    DataspaceURI: lambda v: str(v),
-    DataObjectURI: lambda v: str(v),
-    **BaseConfig.json_encoders,
-}

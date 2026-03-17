@@ -1,7 +1,7 @@
 from typing import Optional
 
-from pydantic import AnyUrl, BaseSettings, Field
-
+from pydantic import AnyUrl, Field
+from pydantic_settings import BaseSettings
 
 class WebSocketUrl(AnyUrl):
     allowed_schemes = {"wss", "ws"}
